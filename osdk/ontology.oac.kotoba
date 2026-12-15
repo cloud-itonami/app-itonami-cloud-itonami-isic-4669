@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4669
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wastescrapwholesale.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4669")
+  (:iri-base "https://itonami.cloud/ns/waste-scrap-wholesale#")
+
+  (class :waste-scrap-wholesale/WasteOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-scrap-wholesale/DomainGovernedArtifact])
+    (:primary-key :waste-scrap-wholesale/entityId)
+    (:required [:waste-scrap-wholesale/entityId :waste-scrap-wholesale/orderCode :waste-scrap-wholesale/materialCategory :waste-scrap-wholesale/quantityTonnes :waste-scrap-wholesale/requestedDeliveryDate :waste-scrap-wholesale/isTransboundary])
+    (:invariant "An order may only be dispatched when its linked counterparty has passed sanctions screening and, if transboundary, holds a valid PIC record.")
+    (:meaning "governor"))
+
+  (class :waste-scrap-wholesale/CounterpartyDossier
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-scrap-wholesale/DomainGovernedArtifact])
+    (:primary-key :waste-scrap-wholesale/entityId)
+    (:required [:waste-scrap-wholesale/entityId :waste-scrap-wholesale/dossierId :waste-scrap-wholesale/legalEntityName :waste-scrap-wholesale/jurisdictionCode :waste-scrap-wholesale/sanctionsScreeningPassed :waste-scrap-wholesale/contractOnFile :waste-scrap-wholesale/creditRating])
+    (:invariant "No dispatch may be created for a counterparty whose sanctionsScreeningPassed is false or contractOnFile is false.")
+    (:meaning "invariant"))
+
+  (class :waste-scrap-wholesale/PriorInformedConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-scrap-wholesale/DomainGovernedArtifact])
+    (:primary-key :waste-scrap-wholesale/entityId)
+    (:required [:waste-scrap-wholesale/entityId :waste-scrap-wholesale/picReference :waste-scrap-wholesale/baselConventionCode :waste-scrap-wholesale/consentStatus :waste-scrap-wholesale/issuingAuthority :waste-scrap-wholesale/validUntil :waste-scrap-wholesale/isVerified])
+    (:invariant "Transboundary orders require a non-expired, verified PriorInformedConsentRecord with a matching Basel Convention code.")
+    (:meaning "policy"))
+
+  (class :waste-scrap-wholesale/WasteDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-scrap-wholesale/DomainGovernedArtifact])
+    (:primary-key :waste-scrap-wholesale/entityId)
+    (:required [:waste-scrap-wholesale/entityId :waste-scrap-wholesale/dispatchId :waste-scrap-wholesale/carrierName :waste-scrap-wholesale/dispatchedQuantityTonnes :waste-scrap-wholesale/dispatchedAt :waste-scrap-wholesale/isDelivered :waste-scrap-wholesale/trackingReference])
+    (:invariant "An InvoiceSettlement may only be marked settled when its linked WasteDispatch has isDelivered set to true.")
+    (:meaning "invariant"))
+
+  (class :waste-scrap-wholesale/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-scrap-wholesale/DomainGovernedArtifact])
+    (:primary-key :waste-scrap-wholesale/entityId)
+    (:required [:waste-scrap-wholesale/entityId :waste-scrap-wholesale/invoiceNumber :waste-scrap-wholesale/settlementAmount :waste-scrap-wholesale/currencyCode :waste-scrap-wholesale/paymentStatus :waste-scrap-wholesale/settledAt :waste-scrap-wholesale/isReconciled])
+    (:invariant "RegulatoryVerification records are append-only; once logged they cannot be modified or deleted.")
+    (:meaning "governor"))
+
+  (class :waste-scrap-wholesale/RegulatoryVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:waste-scrap-wholesale/DomainGovernedArtifact])
+    (:primary-key :waste-scrap-wholesale/entityId)
+    (:required [:waste-scrap-wholesale/entityId :waste-scrap-wholesale/verificationId :waste-scrap-wholesale/verificationType :waste-scrap-wholesale/result :waste-scrap-wholesale/verifiedAt :waste-scrap-wholesale/verifiedBy :waste-scrap-wholesale/notes])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verification event capturing jurisdiction-specific regulatory checks for a counterparty or order."))
+
+  (relation :waste-scrap-wholesale/orderHasCounterparty
+    (:from :waste-scrap-wholesale/WasteOrder)
+    (:to :waste-scrap-wholesale/CounterpartyDossier)
+    (:foreign-key :waste-scrap-wholesale/entityId))
+
+  (relation :waste-scrap-wholesale/counterpartyRequiresPic
+    (:from :waste-scrap-wholesale/CounterpartyDossier)
+    (:to :waste-scrap-wholesale/PriorInformedConsentRecord)
+    (:foreign-key :waste-scrap-wholesale/entityId))
+
+  (relation :waste-scrap-wholesale/orderDispatchedAs
+    (:from :waste-scrap-wholesale/WasteOrder)
+    (:to :waste-scrap-wholesale/WasteDispatch)
+    (:foreign-key :waste-scrap-wholesale/entityId))
+
+  (relation :waste-scrap-wholesale/dispatchSettledBy
+    (:from :waste-scrap-wholesale/WasteDispatch)
+    (:to :waste-scrap-wholesale/InvoiceSettlement)
+    (:foreign-key :waste-scrap-wholesale/entityId))
+
+  (relation :waste-scrap-wholesale/counterpartyVerifiedBy
+    (:from :waste-scrap-wholesale/CounterpartyDossier)
+    (:to :waste-scrap-wholesale/RegulatoryVerification)
+    (:foreign-key :waste-scrap-wholesale/entityId))
+
+  (action :waste-scrap-wholesale/intake-waste-order
+    (:target :waste-scrap-wholesale/WasteOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new waste order record from an incoming counterparty request."))
+
+  (action :waste-scrap-wholesale/screen-counterparty-sanctions
+    (:target :waste-scrap-wholesale/CounterpartyDossier)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger or update sanctions screening status for a counterparty dossier."))
+
+  (action :waste-scrap-wholesale/verify-prior-informed-consent
+    (:target :waste-scrap-wholesale/PriorInformedConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate and mark a PIC record as internally verified for transboundary movement."))
+
+  (action :waste-scrap-wholesale/dispatch-waste-shipment
+    (:target :waste-scrap-wholesale/WasteDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a waste/scrap dispatch linked to an approved order."))
+
+  (action :waste-scrap-wholesale/settle-invoice
+    (:target :waste-scrap-wholesale/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record payment settlement against an invoice for a completed dispatch."))
+
+  (action :waste-scrap-wholesale/log-regulatory-verification
+    (:target :waste-scrap-wholesale/RegulatoryVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a new regulatory verification event to a counterparty's audit trail."))
+
+)
