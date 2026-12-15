@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-466-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4669",
+  "ontologySha256": "ec7981b4feb81ed634e3d013a486afad5b0efd291648a5a80499a980bb108131",
+  "ontologyMetadataSha256": "6564c5616b2a42ccd62d9f122ca32fb1698277be1e3ea4ad98a548538a315089",
+  "sdkTreeSha256": "c5c547cc518b93f51116bebae2ae41f16a489df30f7b1c4b0b80099817ce99d2",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "de1bcb1d29e34e84a5ca5d1f8c31af8849c6a108c401aafe046b262330e7f708"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3ae8557d05c37e0efd734943d70205e543656b9e7bbb419d696ce49c004ddd58"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "82fe70bddb001a7b54cd50b8d63f83bf7150aa4d01132b9e2b43b161aae81138"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchWasteShipment.ts",
+      "sha256": "e45e67b0a0a8443eb0d98ff5c3f728fe230bcb3591e3e367c3b83c246bb1bb4a"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeWasteOrder.ts",
+      "sha256": "966c7c3ef3f1350684ef3da9865b87082cc56a301eb965ea23ccb6b6df2bc73b"
+    },
+    {
+      "path": "sdk/ontology/actions/logRegulatoryVerification.ts",
+      "sha256": "872a3fd3b47e0d1dc5d2449cd44a073971765f13825f29df12aed16e0da7ef14"
+    },
+    {
+      "path": "sdk/ontology/actions/screenCounterpartySanctions.ts",
+      "sha256": "ca1949e9f7481c21bd65cef5ad9b7a09a00b4130bbe87daa2b549e3ad2114fa6"
+    },
+    {
+      "path": "sdk/ontology/actions/settleInvoice.ts",
+      "sha256": "298d47adff17fde067caacfebdafeff119be513fa7b5c157a940931a0d6a0018"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyPriorInformedConsent.ts",
+      "sha256": "810e7dd6379519716eb325e8180da610224500be31f50f3785161b6431e0c9e8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "df605038a5529d8a9d26b6aaad326301955396d75b4f7e2a7aebfb8eb8bc27b8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4c377fc65228fd9ad006158076829d8391fb2aa9718e666f9bb13b651c0f690e"
+    },
+    {
+      "path": "sdk/ontology/objects/CounterpartyDossier.ts",
+      "sha256": "7ca4f4d9e5bfe62225f77ce8da0d95c70d852453fa67063f40952e471f63f043"
+    },
+    {
+      "path": "sdk/ontology/objects/InvoiceSettlement.ts",
+      "sha256": "f08565db5e0fb30fd9f3cad363733dd7d6a4e5080b36bf2ed28739cb1afec252"
+    },
+    {
+      "path": "sdk/ontology/objects/PriorInformedConsentRecord.ts",
+      "sha256": "c7c6f82659adfd7369e2ca5f6356b2aa5181195eec7e0cc5331561d76b02a694"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryVerification.ts",
+      "sha256": "98f7c7e0a4e2a13876b0bb68f3af18939afdfa4bbf789511abc42fb0209c7d6c"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteDispatch.ts",
+      "sha256": "df359a21848c4c6935a44cb605039341f96b22d1c0263b25e948bd80aac0bc58"
+    },
+    {
+      "path": "sdk/ontology/objects/WasteOrder.ts",
+      "sha256": "0c013670b0857ffba27a255a44cb5b89a6c06b7fb82fa8cd96b6d9b10e1b2c9e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
