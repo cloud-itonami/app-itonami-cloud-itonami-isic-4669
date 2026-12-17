@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CounterpartyDossier } from './CounterpartyDossier.js';
+import type { Isic4669SchemeEntry } from './Isic4669SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PriorInformedConsentRecord {
+export namespace Isic4669Receipt {
   export type PropertyKeys =
-    | 'baselConventionCode'
-    | 'consentStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issuingAuthority'
-    | 'isVerified'
-    | 'picReference'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validUntil';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly counterpartyDossiers: $SingleLinkAccessor<CounterpartyDossier>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4669SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BaselConventionCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly baselConventionCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentStatus'
-     */
-    readonly consentStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace PriorInformedConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,21 +70,39 @@ export namespace PriorInformedConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PicReference'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly picReference: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace PriorInformedConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ValidUntil'
+     *   display name: 'VerifiedAt'
      */
-    readonly validUntil: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PriorInformedConsentRecord, PriorInformedConsentRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4669Receipt, Isic4669Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PriorInformedConsentRecord.Props = keyof PriorInformedConsentRecord.Props,
-  > = $Osdk.Instance<PriorInformedConsentRecord, OPTIONS, K>;
+    K extends keyof Isic4669Receipt.Props = keyof Isic4669Receipt.Props,
+  > = $Osdk.Instance<Isic4669Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PriorInformedConsentRecord.Props = keyof PriorInformedConsentRecord.Props,
+    K extends keyof Isic4669Receipt.Props = keyof Isic4669Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PriorInformedConsentRecord extends $ObjectTypeDefinition {
+export interface Isic4669Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PriorInformedConsentRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4669Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PriorInformedConsentRecord.ObjectSet;
-    props: PriorInformedConsentRecord.Props;
-    linksType: PriorInformedConsentRecord.Links;
-    strictProps: PriorInformedConsentRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PriorInformedConsentRecord';
-    description: 'PIC verification record for transboundary hazardous-waste movement under the Basel Convention framework.';
-    displayName: 'Prior Informed Consent Record';
+    objectSet: Isic4669Receipt.ObjectSet;
+    props: Isic4669Receipt.Props;
+    linksType: Isic4669Receipt.Links;
+    strictProps: Isic4669Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4669Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4669.';
+    displayName: 'ISIC-4669 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface PriorInformedConsentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      counterpartyDossiers: $ObjectMetadata.Link<CounterpartyDossier, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4669SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BaselConventionCode'
+       *   display name: 'CanonicalTargetId'
        */
-      baselConventionCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentStatus'
-       */
-      consentStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +193,6 @@ export interface PriorInformedConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,21 +205,39 @@ export interface PriorInformedConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PicReference'
+       *   display name: 'RepositoryAnchorId'
        */
-      picReference: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface PriorInformedConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValidUntil'
+       *   display name: 'VerifiedAt'
        */
-      validUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PriorInformedConsentRecord';
+    rid: 'ri.Isic4669Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PriorInformedConsentRecord = {
+export const Isic4669Receipt = {
   type: 'object',
-  apiName: 'PriorInformedConsentRecord',
+  apiName: 'Isic4669Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PriorInformedConsentRecord',
+    rid: 'ri.Isic4669Receipt',
   },
-} satisfies PriorInformedConsentRecord & { internalDoNotUseMetadata: { rid: string } } as PriorInformedConsentRecord;
+} satisfies Isic4669Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4669Receipt;

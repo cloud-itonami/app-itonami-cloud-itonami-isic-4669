@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CounterpartyDossier } from './CounterpartyDossier.js';
-import type { WasteDispatch } from './WasteDispatch.js';
+import type { Isic4669ConceptNode } from './Isic4669ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WasteOrder {
+export namespace Isic4669CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTransboundary'
-    | 'materialCategory'
-    | 'orderCode'
-    | 'quantityTonnes'
-    | 'requestedDeliveryDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly counterpartyDossiers: CounterpartyDossier.ObjectSet;
-    readonly wasteDispatches: WasteDispatch.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4669ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace WasteOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace WasteOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsTransboundary'
+     *   display name: 'MappingRelation'
      */
-    readonly isTransboundary: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly materialCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityTonnes'
+     *   display name: 'TargetConceptCode'
      */
-    readonly quantityTonnes: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedDeliveryDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly requestedDeliveryDate: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace WasteOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WasteOrder, WasteOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4669CrosswalkEdge, Isic4669CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteOrder.Props = keyof WasteOrder.Props,
-  > = $Osdk.Instance<WasteOrder, OPTIONS, K>;
+    K extends keyof Isic4669CrosswalkEdge.Props = keyof Isic4669CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4669CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteOrder.Props = keyof WasteOrder.Props,
+    K extends keyof Isic4669CrosswalkEdge.Props = keyof Isic4669CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WasteOrder extends $ObjectTypeDefinition {
+export interface Isic4669CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WasteOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4669CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WasteOrder.ObjectSet;
-    props: WasteOrder.Props;
-    linksType: WasteOrder.Links;
-    strictProps: WasteOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'WasteOrder';
-    description: 'An incoming order for a specific waste or scrap material stream placed by a counterparty.';
-    displayName: 'Waste Order';
+    objectSet: Isic4669CrosswalkEdge.ObjectSet;
+    props: Isic4669CrosswalkEdge.Props;
+    linksType: Isic4669CrosswalkEdge.Links;
+    strictProps: Isic4669CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4669CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4669 concepts to external registries.';
+    displayName: 'ISIC-4669 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface WasteOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      counterpartyDossiers: $ObjectMetadata.Link<CounterpartyDossier, true>;
-      wasteDispatches: $ObjectMetadata.Link<WasteDispatch, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic4669ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface WasteOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface WasteOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTransboundary'
+       *   display name: 'MappingRelation'
        */
-      isTransboundary: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      materialCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityTonnes'
+       *   display name: 'TargetConceptCode'
        */
-      quantityTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedDeliveryDate'
+       *   display name: 'TargetSchemeCode'
        */
-      requestedDeliveryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface WasteOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WasteOrder';
+    rid: 'ri.Isic4669CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WasteOrder = {
+export const Isic4669CrosswalkEdge = {
   type: 'object',
-  apiName: 'WasteOrder',
+  apiName: 'Isic4669CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WasteOrder',
+    rid: 'ri.Isic4669CrosswalkEdge',
   },
-} satisfies WasteOrder & { internalDoNotUseMetadata: { rid: string } } as WasteOrder;
+} satisfies Isic4669CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4669CrosswalkEdge;

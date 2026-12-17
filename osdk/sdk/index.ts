@@ -1,23 +1,16 @@
-export {
-  dispatchWasteShipment,
-  intakeWasteOrder,
-  logRegulatoryVerification,
-  screenCounterpartySanctions,
-  settleInvoice,
-  verifyPriorInformedConsent,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CounterpartyDossier,
-  InvoiceSettlement,
-  PriorInformedConsentRecord,
-  RegulatoryVerification,
-  WasteDispatch,
-  WasteOrder,
+  RepositoryAnchor,
+  Isic4669ConceptNode,
+  Isic4669CrosswalkEdge,
+  Isic4669Receipt,
+  Isic4669SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
